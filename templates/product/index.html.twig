@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Products{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+            Products
+        </h1>
+
+        <a
+            class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            href="{{ path('product_new') }}"
+			>
+            Create product
+        </a>
+    </div>
+
+    {% if products is empty %}
+        <div class="empty-state rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
+            <p class="mb-4 text-sm text-gray-600">
+                No products have been created yet.
+            </p>
+
+            <a
+                class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                href="{{ path('product_new') }}"
+				>
+                Create your first product
+            </a>
+        </div>
+    {% else %}
+        <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">ID</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Name</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Price</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Created</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-200">
+                    {% for product in products %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-500">
+                                {{ product.id }}
+                            </td>
+
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">
+                                {{ product.name }}
+                            </td>
+
+                            <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-700">
+                                ${{ '%d.%02d'|format(
+                                    product.price // 100,
+                                    product.price % 100
+                                ) }}
+                            </td>
+
+                            <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-500">
+                                {{ product.createdAt|date('Y-m-d H:i') }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                                <div class="flex flex-wrap items-center gap-3 text-sm">
+                                    <a
+                                        class="font-medium text-indigo-600 hover:text-indigo-800"
+                                        href="{{ path('product_show', {id: product.id}) }}"
+										>
+                                        View
+                                    </a>
+
+                                    <a
+                                        class="font-medium text-indigo-600 hover:text-indigo-800"
+                                        href="{{ path('product_edit', {id: product.id}) }}"
+										>
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{{ path('product_delete', {id: product.id}) }}"
+                                        onsubmit="return confirm('Delete this product?');"
+										>
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('delete-product-' ~ product.id) }}"
+											>
+
+                                        <button
+                                            class="font-medium text-red-600 hover:text-red-800"
+                                            type="submit"
+											>
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

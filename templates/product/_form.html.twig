@@ -1,0 +1,53 @@
+{{ form_start(form, { attr: { class: 'space-y-5' } }) }}
+
+{{ form_errors(form) }}
+
+<div>
+    {{ form_row(form.name, {
+        row_attr: { class: 'space-y-1' },
+        label_attr: { class: 'block text-sm font-medium text-gray-700' },
+        attr: {
+            class: 'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500'
+        }
+    }) }}
+</div>
+
+<div>
+    {{ form_row(form.description, {
+        row_attr: { class: 'space-y-1' },
+        label_attr: { class: 'block text-sm font-medium text-gray-700' },
+        attr: {
+            class: 'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500'
+        }
+    }) }}
+</div>
+
+<div>
+    {{ form_row(form.price, {
+        row_attr: { class: 'space-y-1' },
+        label_attr: { class: 'block text-sm font-medium text-gray-700' },
+        attr: {
+            class: 'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500'
+        }
+    }) }}
+</div>
+
+{{ form_rest(form) }}
+
+<div class="flex flex-wrap items-center gap-3">
+    <button
+        class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        type="submit"
+		>
+        {{ button_label|default('Save') }}
+    </button>
+
+    <a
+        class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
+        href="{{ path('product_index') }}"
+		>
+        Cancel
+    </a>
+</div>
+
+{{ form_end(form, {render_rest: false}) }}
